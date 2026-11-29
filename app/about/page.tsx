@@ -4,9 +4,8 @@ import { skills, experiences, achievements } from "@/content/about-me";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "About",
-  description:
-    "Get to know Nirav Mehta - fullstack developer, computer science student at Adani University. Learn about my skills, experience, achievements, and journey in web development.",
+  title: "about",
+  description: "nirav maheta, fullstack developer",
   url: "/about",
 });
 

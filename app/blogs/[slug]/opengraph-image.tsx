@@ -18,7 +18,7 @@ export async function generateImageMetadata({ params }: { params: SlugParams }) 
   return [
     {
       id: "card",
-      alt: post?.title || "writing",
+      alt: (post?.title || "writing").toLowerCase(),
       size: ogImageSize,
       contentType: ogContentType,
     },
@@ -31,17 +31,17 @@ export default async function Image({ params }: { params: SlugParams }) {
 
   if (!post) {
     return renderOgCard({
-      label: "writing",
-      title: "blog",
-      description: "thoughts, ideas, and insights on web design and development",
+      label: "blog",
+      title: "writing",
     });
   }
+
+  const tags = (post.tags ?? []).filter((tag) => typeof tag === "string").slice(0, 3);
 
   return renderOgCard({
     label: "writing",
     title: post.title || slug,
-    description: post.description,
-    tags: post.tags,
-    footer: post.date || "nirav",
+    note: tags.join(" · "),
+    footer: post.date || "",
   });
 }

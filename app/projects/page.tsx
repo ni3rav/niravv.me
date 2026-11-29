@@ -4,9 +4,8 @@ import { getAllProjects } from "@/lib/getProjects";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Projects",
-  description:
-    "Explore my portfolio of web development projects including RoadSafe, HealthSync, Stargazer, and more. Built with React, Next.js, TypeScript, and modern web technologies.",
+  title: "projects",
+  description: "selected work",
   url: "/projects",
 });
 

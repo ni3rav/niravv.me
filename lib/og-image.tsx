@@ -12,16 +12,16 @@ export const ogContentType = "image/png";
 const colors = {
   bg: "#161616",
   text: "#f2f4f8",
-  muted: "#a2a9b0",
-  border: "#393939",
+  muted: "#9aa3ad",
   accent: "#78a9ff",
 };
 
 export type OgCard = {
+  home?: boolean;
   label?: string;
-  title: string;
-  description?: string;
-  tags?: string[];
+  title?: string;
+  note?: string;
+  lines?: string[];
   footer?: string;
 };
 
@@ -30,8 +30,12 @@ const fontData = Promise.all([
   readFile(path.join(process.cwd(), "lib/fonts/JetBrainsMono-Medium.ttf")),
 ]);
 
-function clampText(value: string, max: number): string {
-  const text = value.replace(/\s+/g, " ").trim();
+function lower(value: string): string {
+  return value.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function clamp(value: string, max: number): string {
+  const text = lower(value);
   if (text.length <= max) return text;
   const sliced = text.slice(0, max - 1);
   const boundary = sliced.lastIndexOf(" ");
@@ -40,145 +44,112 @@ function clampText(value: string, max: number): string {
 }
 
 function titleSize(title: string): number {
-  if (title.length > 90) return 40;
-  if (title.length > 60) return 48;
-  if (title.length > 36) return 56;
-  return 64;
+  if (title.length > 80) return 40;
+  if (title.length > 52) return 48;
+  if (title.length > 28) return 56;
+  return 68;
 }
 
 export async function renderOgCard(card: OgCard) {
   const [regular, medium] = await fontData;
-  const title = clampText(card.title, 140);
-  const description = card.description
-    ? clampText(card.description, 140)
-    : undefined;
-  const tags = (card.tags ?? [])
-    .filter((tag): tag is string => typeof tag === "string" && tag.trim() !== "")
-    .slice(0, 3)
-    .map((tag) => clampText(tag, 24));
-  const footer = card.footer === undefined ? "nirav" : card.footer;
+  const fonts = [
+    { name: "JetBrains Mono", data: regular, weight: 400 as const, style: "normal" as const },
+    { name: "JetBrains Mono", data: medium, weight: 500 as const, style: "normal" as const },
+  ];
 
-  return new ImageResponse(
+  const frame = card.home ? (
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
         backgroundColor: colors.bg,
         color: colors.text,
         fontFamily: "JetBrains Mono",
-        position: "relative",
+        padding: "84px 88px",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          top: 32,
-          left: 32,
-          right: 32,
-          bottom: 32,
-          border: `1px dashed ${colors.border}`,
-          display: "flex",
-        }}
-      />
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          height: "100%",
-          padding: "68px 76px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            fontSize: 22,
-            color: colors.accent,
-            letterSpacing: 1.2,
-          }}
-        >
-          {card.label ?? ""}
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", fontSize: 84, fontWeight: 500, letterSpacing: -2 }}>
+          nirav maheta
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", marginTop: 22, fontSize: 28, color: colors.muted }}>
+          fullstack developer
+        </div>
+      </div>
+      <div style={{ display: "flex", fontSize: 22, color: colors.accent }}>niravv.me</div>
+    </div>
+  ) : (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        backgroundColor: colors.bg,
+        color: colors.text,
+        fontFamily: "JetBrains Mono",
+        padding: "72px 80px",
+      }}
+    >
+      <div style={{ display: "flex", fontSize: 20, color: colors.accent }}>
+        {card.label ? lower(card.label) : ""}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {card.title ? (
           <div
             style={{
               display: "flex",
-              fontSize: titleSize(title),
+              fontSize: titleSize(lower(card.title)),
               fontWeight: 500,
               lineHeight: 1.15,
               letterSpacing: -1,
             }}
           >
-            {title}
+            {clamp(card.title, 110)}
           </div>
-          {description ? (
-            <div
-              style={{
-                display: "flex",
-                marginTop: 22,
-                fontSize: 24,
-                lineHeight: 1.4,
-                color: colors.muted,
-              }}
-            >
-              {description}
-            </div>
-          ) : null}
-          {tags.length > 0 ? (
-            <div style={{ display: "flex", marginTop: 28 }}>
-              {tags.map((tag) => (
-                <div
-                  key={tag}
-                  style={{
-                    display: "flex",
-                    marginRight: 12,
-                    padding: "8px 14px",
-                    border: `1px dashed ${colors.border}`,
-                    color: colors.muted,
-                    fontSize: 18,
-                  }}
-                >
-                  {tag}
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: `1px dashed ${colors.border}`,
-            paddingTop: 22,
-            fontSize: 20,
-          }}
-        >
-          <div style={{ display: "flex", color: colors.text }}>{footer}</div>
-          <div style={{ display: "flex", color: colors.muted }}>niravv.me</div>
-        </div>
+        ) : null}
+        {card.note ? (
+          <div
+            style={{
+              display: "flex",
+              marginTop: 18,
+              fontSize: 24,
+              color: colors.muted,
+            }}
+          >
+            {clamp(card.note, 80)}
+          </div>
+        ) : null}
+        {card.lines && card.lines.length > 0 ? (
+          <div style={{ display: "flex", flexDirection: "column", marginTop: card.title ? 28 : 0 }}>
+            {card.lines.slice(0, 4).map((line) => (
+              <div
+                key={line}
+                style={{
+                  display: "flex",
+                  fontSize: 26,
+                  lineHeight: 1.45,
+                  color: colors.muted,
+                }}
+              >
+                {clamp(line, 52)}
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
-    </div>,
-    {
-      ...ogImageSize,
-      fonts: [
-        {
-          name: "JetBrains Mono",
-          data: regular,
-          weight: 400,
-          style: "normal",
-        },
-        {
-          name: "JetBrains Mono",
-          data: medium,
-          weight: 500,
-          style: "normal",
-        },
-      ],
-    },
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20 }}>
+        <div style={{ display: "flex", color: colors.muted }}>
+          {card.footer ? lower(card.footer) : ""}
+        </div>
+        <div style={{ display: "flex", color: colors.accent }}>niravv.me</div>
+      </div>
+    </div>
   );
+
+  return new ImageResponse(frame, { ...ogImageSize, fonts });
 }

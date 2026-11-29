@@ -33,7 +33,7 @@ export async function generateMetadata({
   const { data } = matter(file);
   return constructMetadata({
     title: data.title || params.slug,
-    description: data.description || "Read this article by Nirav Mehta",
+    description: data.description || "a note by nirav maheta",
     url: `/blogs/${params.slug}`,
   });
 }
@@ -66,7 +66,7 @@ export default async function BlogPost({
         title={data.title}
         description={data.description || ""}
         datePublished={data.date}
-        author={data.author || "Nirav Mehta"}
+        author={data.author || "Nirav Maheta"}
         image={data.image}
         url={`/blogs/${params.slug}`}
       />

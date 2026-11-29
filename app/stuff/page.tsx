@@ -4,9 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Misc",
-  description:
-    "Random experiments, side projects, and stuff I find interesting.",
+  title: "misc",
+  description: "small side projects",
   url: "/stuff",
 });
 

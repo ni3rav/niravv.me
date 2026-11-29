@@ -4,9 +4,8 @@ import { getAllBlogs } from "@/lib/getBlogs";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Blog",
-  description:
-    "Technical articles and insights on web development, React, Next.js, design patterns, and modern JavaScript. Learn from my experiences building web applications.",
+  title: "blog",
+  description: "notes on building things",
   url: "/blogs",
 });
 

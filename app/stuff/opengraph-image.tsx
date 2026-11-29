@@ -8,7 +8,6 @@ export const contentType = ogContentType;
 export default function Image() {
   return renderOgCard({
     label: "misc",
-    title: "side projects",
-    description: "small projects built for fun, outside the main portfolio",
+    lines: ["sentio", "viceplay", "woila", "one darkppuccin"],
   });
 }

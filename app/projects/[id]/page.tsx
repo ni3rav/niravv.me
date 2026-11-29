@@ -35,7 +35,7 @@ export async function generateMetadata({
   return constructMetadata({
     title: data.title || params.id,
     description:
-      data.description || "A project by Nirav Mehta - Fullstack Developer",
+      data.description || "a project by nirav maheta",
     url: `/projects/${params.id}`,
   });
 }

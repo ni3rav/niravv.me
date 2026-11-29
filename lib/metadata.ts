@@ -6,13 +6,13 @@ const siteConfig = {
   description: "messing around and finding out, i guess ?",
   url: "https://niravv.me",
   author: {
-    name: "Nirav Mehta",
+    name: "Nirav Maheta",
     email: "niravv1405@gmail.com",
     github: "ni3rav",
     linkedin: "nirav-mht",
   },
   keywords: [
-    "Nirav Mehta",
+    "Nirav Maheta",
     "ni3rav",
     "fullstack developer",
     "web developer",
@@ -78,6 +78,10 @@ export const defaultMetadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+function lower(value: string) {
+  return value.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
 export function constructMetadata({
   title = siteConfig.title,
   description = siteConfig.description,
@@ -88,21 +92,24 @@ export function constructMetadata({
   description?: string;
   url?: string;
 } & Metadata = {}): Metadata {
+  const heading = lower(title);
+  const summary = lower(description);
+
   return {
-    title,
-    description,
+    title: heading,
+    description: summary,
     openGraph: {
       type: "website",
       locale: "en_US",
       url,
-      title,
-      description,
+      title: heading,
+      description: summary,
       siteName: siteConfig.name,
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: heading,
+      description: summary,
     },
     ...rest,
   };

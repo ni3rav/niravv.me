@@ -2,7 +2,7 @@ export function PersonStructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Nirav Mehta",
+    name: "Nirav Maheta",
     url: "https://niravv.me",
     image: "https://niravv.me/hero.jpeg",
     jobTitle: "Fullstack Developer",
@@ -41,13 +41,13 @@ export function WebsiteStructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Nirav Mehta",
+    name: "Nirav Maheta",
     url: "https://niravv.me",
     description:
-      "Portfolio and blog of Nirav Mehta - Fullstack developer and computer science student",
+      "Portfolio and blog of Nirav Maheta - Fullstack developer and computer science student",
     author: {
       "@type": "Person",
-      name: "Nirav Mehta",
+      name: "Nirav Maheta",
     },
     inLanguage: "en-US",
   };
@@ -64,7 +64,7 @@ export function BlogPostStructuredData({
   title,
   description,
   datePublished,
-  author = "Nirav Mehta",
+  author = "Nirav Maheta",
   image,
   url,
 }: {

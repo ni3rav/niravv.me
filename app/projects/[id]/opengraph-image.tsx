@@ -18,7 +18,7 @@ export async function generateImageMetadata({ params }: { params: IdParams }) {
   return [
     {
       id: "card",
-      alt: project?.title || "project",
+      alt: (project?.title || "project").toLowerCase(),
       size: ogImageSize,
       contentType: ogContentType,
     },
@@ -32,20 +32,18 @@ export default async function Image({ params }: { params: IdParams }) {
   if (!project) {
     return renderOgCard({
       label: "projects",
-      title: "recent work",
-      description: "a selection of my recent work and personal projects",
+      title: "work",
     });
   }
 
   const technologies = Array.isArray(project.technologies)
-    ? project.technologies.filter((tech): tech is string => typeof tech === "string")
-    : undefined;
+    ? project.technologies.filter((tech): tech is string => typeof tech === "string").slice(0, 3)
+    : [];
 
   return renderOgCard({
     label: "project",
     title: project.title || id,
-    description: project.description,
-    tags: technologies,
-    footer: project.year || "nirav",
+    note: technologies.join(" · "),
+    footer: project.year || "",
   });
 }
