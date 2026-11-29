@@ -5,7 +5,6 @@ const siteConfig = {
   title: "niravv.me",
   description: "messing around and finding out, i guess ?",
   url: "https://niravv.me",
-  ogImage: "https://niravv.me/og.png",
   author: {
     name: "Nirav Mehta",
     email: "niravv1405@gmail.com",
@@ -54,20 +53,11 @@ export const defaultMetadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -91,13 +81,11 @@ export const defaultMetadata: Metadata = {
 export function constructMetadata({
   title = siteConfig.title,
   description = siteConfig.description,
-  image = siteConfig.ogImage,
   url = siteConfig.url,
   ...rest
 }: {
   title?: string;
   description?: string;
-  image?: string;
   url?: string;
 } & Metadata = {}): Metadata {
   return {
@@ -110,20 +98,11 @@ export function constructMetadata({
       title,
       description,
       siteName: siteConfig.name,
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
     },
     ...rest,
   };

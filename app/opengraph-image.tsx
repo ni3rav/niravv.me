@@ -1,10 +1,14 @@
-import { generateOgImage, ogImageSize } from "@/lib/og-image";
+import { ogContentType, ogImageSize, renderOgCard } from "@/lib/og-image";
 
-export const runtime = "edge";
-export const alt = "Nirav Mehta - Fullstack Developer";
+export const runtime = "nodejs";
+export const alt = "nirav — fullstack developer";
 export const size = ogImageSize;
-export const contentType = "image/png";
+export const contentType = ogContentType;
 
 export default function Image() {
-  return generateOgImage();
+  return renderOgCard({
+    title: "nirav",
+    description: "fullstack developer and computer science student",
+    footer: "",
+  });
 }
