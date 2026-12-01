@@ -20,8 +20,11 @@ export function blogIndexCard() {
     .slice(0, 4);
 
   return renderOgCard({
-    label: "blog",
-    lines: posts.map((post) => post.title || post.slug),
+    label: "recent writing",
+    items: posts.map((post) => ({
+      meta: post.date,
+      title: post.title || post.slug,
+    })),
   });
 }
 
@@ -34,15 +37,23 @@ export function projectIndexCard() {
     .slice(0, 4);
 
   return renderOgCard({
-    label: "projects",
-    lines: projects.map((project) => project.title || project.id),
+    label: "recent work",
+    items: projects.map((project) => ({
+      meta: typeof project.year === "string" ? project.year : "",
+      title: project.title || project.id,
+    })),
   });
 }
 
 export function stuffCard() {
   return renderOgCard({
-    label: "misc",
-    lines: ["sentio", "viceplay", "woila", "one darkppuccin"],
+    label: "side projects",
+    items: [
+      { meta: "app", title: "sentio" },
+      { meta: "web", title: "viceplay" },
+      { meta: "tool", title: "woila" },
+      { meta: "theme", title: "one darkppuccin" },
+    ],
   });
 }
 

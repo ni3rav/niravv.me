@@ -13,7 +13,13 @@ const colors = {
   bg: "#161616",
   text: "#f2f4f8",
   muted: "#9aa3ad",
+  line: "#393939",
   accent: "#78a9ff",
+};
+
+export type OgItem = {
+  meta?: string;
+  title: string;
 };
 
 export type OgCard = {
@@ -21,7 +27,7 @@ export type OgCard = {
   label?: string;
   title?: string;
   note?: string;
-  lines?: string[];
+  items?: OgItem[];
   footer?: string;
 };
 
@@ -57,6 +63,8 @@ export async function renderOgCard(card: OgCard) {
     { name: "JetBrains Mono", data: medium, weight: 500 as const, style: "normal" as const },
   ];
 
+  const items = card.items?.slice(0, 4) ?? [];
+
   const frame = card.home ? (
     <div
       style={{
@@ -80,6 +88,70 @@ export async function renderOgCard(card: OgCard) {
         </div>
       </div>
       <div style={{ display: "flex", fontSize: 22, color: colors.accent }}>niravv.me</div>
+    </div>
+  ) : items.length > 0 ? (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: colors.bg,
+        color: colors.text,
+        fontFamily: "JetBrains Mono",
+        padding: "52px 72px 40px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 12,
+        }}
+      >
+        <div style={{ display: "flex", fontSize: 22, color: colors.accent }}>
+          {card.label ? lower(card.label) : ""}
+        </div>
+        <div style={{ display: "flex", fontSize: 20, color: colors.muted }}>niravv.me</div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {items.map((item, index) => (
+          <div
+            key={`${item.meta ?? ""}-${item.title}`}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              borderTop: `1px solid ${colors.line}`,
+              height: 112,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                width: 168,
+                fontSize: 20,
+                color: colors.accent,
+              }}
+            >
+              {item.meta ? lower(item.meta) : String(index + 1).padStart(2, "0")}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                width: 840,
+                fontSize: 26,
+                fontWeight: 500,
+                color: colors.text,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+              }}
+            >
+              {clamp(item.title, 50)}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   ) : (
     <div
@@ -122,23 +194,6 @@ export async function renderOgCard(card: OgCard) {
             }}
           >
             {clamp(card.note, 80)}
-          </div>
-        ) : null}
-        {card.lines && card.lines.length > 0 ? (
-          <div style={{ display: "flex", flexDirection: "column", marginTop: card.title ? 28 : 0 }}>
-            {card.lines.slice(0, 4).map((line) => (
-              <div
-                key={line}
-                style={{
-                  display: "flex",
-                  fontSize: 26,
-                  lineHeight: 1.45,
-                  color: colors.muted,
-                }}
-              >
-                {clamp(line, 52)}
-              </div>
-            ))}
           </div>
         ) : null}
       </div>
