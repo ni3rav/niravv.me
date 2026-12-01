@@ -35,6 +35,7 @@ export async function generateMetadata({
     title: data.title || params.slug,
     description: data.description || "a note by nirav maheta",
     url: `/blogs/${params.slug}`,
+    image: `/blogs/${params.slug}/og.png`,
   });
 }
 

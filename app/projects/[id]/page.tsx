@@ -37,6 +37,7 @@ export async function generateMetadata({
     description:
       data.description || "a project by nirav maheta",
     url: `/projects/${params.id}`,
+    image: `/projects/${params.id}/og.png`,
   });
 }
 

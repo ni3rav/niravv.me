@@ -7,6 +7,7 @@ export const metadata = constructMetadata({
   title: "projects",
   description: "selected work",
   url: "/projects",
+  image: "/projects/og.png",
 });
 
 const PROJECTS_PER_PAGE = 5;

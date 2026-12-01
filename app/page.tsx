@@ -3,6 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getAllProjects } from "@/lib/getProjects";
 import { getAllBlogs } from "@/lib/getBlogs";
+import { constructMetadata } from "@/lib/metadata";
+
+export const metadata = constructMetadata({
+  title: "niravv.me",
+  description: "messing around and finding out, i guess ?",
+  url: "https://niravv.me",
+  image: "/og.png",
+  imageAlt: "nirav maheta",
+  absolute: true,
+});
 
 const moreLinks = [
   { href: "/about", label: "about", desc: "a bit more context about me" },

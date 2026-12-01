@@ -7,6 +7,7 @@ export const metadata = constructMetadata({
   title: "misc",
   description: "small side projects",
   url: "/stuff",
+  image: "/stuff/og.png",
 });
 
 const items = [

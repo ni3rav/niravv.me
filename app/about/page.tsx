@@ -7,6 +7,7 @@ export const metadata = constructMetadata({
   title: "about",
   description: "nirav maheta, fullstack developer",
   url: "/about",
+  image: "/about/og.png",
 });
 
 export default function AboutMe() {

@@ -7,6 +7,7 @@ export const metadata = constructMetadata({
   title: "blog",
   description: "notes on building things",
   url: "/blogs",
+  image: "/blogs/og.png",
 });
 
 const POSTS_PER_PAGE = 5;
