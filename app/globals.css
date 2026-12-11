@@ -132,6 +132,18 @@ hr.dashed {
   text-align: justify;
 }
 
+/* fast-justify replaces CSS justification once each line is set. */
+p[data-justified] {
+  text-align: start;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+}
+
+p[data-justified] > .justify-line {
+  display: block;
+  white-space: nowrap;
+}
+
 .prose ul {
   @apply list-disc pl-6 mb-4 text-muted-foreground;
 }

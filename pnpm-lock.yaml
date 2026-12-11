@@ -137,6 +137,9 @@ importers:
       embla-carousel-react:
         specifier: 8.6.0
         version: 8.6.0(react@19.2.7)
+      fast-justify:
+        specifier: ^0.0.5
+        version: 0.0.5
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3
@@ -1581,6 +1584,9 @@ packages:
 
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
+
+  fast-justify@0.0.5:
+    resolution: {integrity: sha512-Sgld039l8BeCq2ja1K4nVYW7g+3CjGtM4SOICkmQE+LAP4qF0jrxWlzlWDsfghMrnkxdLhmYOaqLF+odJykwIQ==}
 
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
@@ -3589,6 +3595,8 @@ snapshots:
       is-extendable: 0.1.1
 
   extend@3.0.2: {}
+
+  fast-justify@0.0.5: {}
 
   fraction.js@5.3.4: {}
 
