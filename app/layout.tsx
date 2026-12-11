@@ -7,6 +7,7 @@ import {
   WebsiteStructuredData,
 } from "@/components/structured-data";
 import { ThemeProvider } from "@/components/theme-provider";
+import { JustifyProse } from "@/components/justify-prose";
 
 const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
@@ -31,6 +32,7 @@ export default function RootLayout({
         className={`${jetbrainsMono.className} bg-background text-foreground min-h-screen overflow-x-hidden`}
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <JustifyProse />
           <div className="max-w-2xl mx-auto px-6">{children}</div>
         </ThemeProvider>
       </body>

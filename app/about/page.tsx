@@ -28,7 +28,10 @@ export default function AboutMe() {
       {/* Bio */}
       <section className=" text-justify py-10 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10">
         <div>
-          <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <div
+            data-justify
+            className="space-y-4 text-sm text-muted-foreground leading-relaxed"
+          >
             <p>
               hello! i&apos;m nirav, a fullstack developer and computer science
               senior at Adani University. i specialize in building modern web
